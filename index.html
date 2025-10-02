@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Total com Computed</title>
+  <script src="https://unpkg.com/vue@3"></script>
+</head>
+<body>
+  <div id="app">
+    <h2>Lista de Frutas (Total: {{ totalFrutas }})</h2>
+
+    <input v-model="novaFruta" placeholder="Digite o nome da fruta">
+    <button @click="adicionarFruta">Adicionar</button>
+
+    <ul>
+      <li
+        v-for="(fruta, index) in frutas"
+        :key="index"
+        :style="estiloFruta(fruta)"
+      >
+        {{ index + 1 }}. {{ fruta }}
+        <button @click="removerFruta(index)">Remover</button>
+      </li>
+    </ul>
+  </div>
+
+  <script>
+    const { createApp } = Vue;
+
+    createApp({
+      data() {
+        return {
+          frutas: ['Maçã', 'Banana', 'Melancia'],
+          novaFruta: ''
+        };
+      },
+      computed: {
+        totalFrutas() {
+          return this.frutas.length;
+        }
+      },
+      methods: {
+        adicionarFruta() {
+          const fruta = this.novaFruta.trim();
+          if (fruta) {
+            this.frutas.push(fruta);
+            this.novaFruta = '';
+          }
+        },
+        removerFruta(index) {
+          this.frutas.splice(index, 1);
+        },
+        estiloFruta(fruta) {
+          return {
+            color: fruta.length > 6 ? 'blue' : 'black',
+            fontSize: fruta.length > 6 ? '20px' : '16px'
+          };
+        }
+      }
+    }).mount('#app');
+  </script>
+</body>
+</html>
